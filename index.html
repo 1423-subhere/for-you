@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Girlfriend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-rose: #e91e63;
+            --soft-gold: #f3e5f5;
+            --text-color: #4a148c;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+        }
+
+        /* Decorative Border */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 2px solid rgba(233, 30, 99, 0.2);
+            border-radius: 15px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.1);
+            text-align: center;
+            max-width: 85%;
+            z-index: 5;
+            border: 1px solid white;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--deep-rose);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .bouquet {
+            font-size: 100px;
+            display: block;
+            margin: 20px auto;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bouquet:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .love-note {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Heart Decoration */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--deep-rose);
+            opacity: 0.3;
+            z-index: 1;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-10vh) rotate(360deg); }
+        }
+
+        button {
+            background: var(--deep-rose);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c2185b;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Happy Rose Day!</h1>
+        <span class="bouquet" onclick="showSurprise()">💐</span>
+        
+        <div id="content" class="love-note">
+            <p>To dear Rai,</p>
+            <p>Every flower in this bouquet represents a reason why I'm grateful for you.</p>
+            <p style="font-weight: 500; font-style: italic;">"You make my world bloom in ways I never imagined."</p>
+            <p>❤️</p>
+        </div>
+
+        <button id="btn" onclick="showSurprise()">Click for a Surprise</button>
+    </div>
+
+    <script>
+        // Create background floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 500);
+
+        function showSurprise() {
+            document.getElementById('content').classList.add('show');
+            document.getElementById('btn').style.display = 'none';
+            
+            // Add extra sparkle effect when clicked
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
